@@ -1,6 +1,6 @@
 # Memcached Rock
 
-(run)=
+<a id="run"></a>
 
 # Get started
 
@@ -31,7 +31,7 @@ printf "get my_key\r\n" | nc -q 1 -w 1 127.0.0.1 11211 | grep "hello world"
 
 For available Docker options, see the [configuration reference](../reference/configuration.md).
 
-(inspect)=
+<a id="inspect"></a>
 
 # Inspect the Pebble plan
 
@@ -41,7 +41,7 @@ To view the Pebble services and checks defined in this rock, run:
 docker run --rm ubuntu/memcached:1.6-25.04_beta plan
 ```
 
-(get-logs)=
+<a id="get-logs"></a>
 
 # Get Pebble logs
 
@@ -57,7 +57,7 @@ To view logs for a specific service, run:
 docker exec memcached-container pebble logs <service>
 ```
 
-(monitor-health-checks)=
+<a id="monitor-health-checks"></a>
 
 # Monitor health checks with Pebble
 
