@@ -1,5 +1,13 @@
 # Memcached Rock
 
+### prod-description
+
+Memcached is a high-performance, distributed in-memory key-value cache. It stores frequently accessed data in RAM to reduce application latency and backend load. Cached data is ephemeral and may be evicted or lost; Memcached is not a persistent database.
+
+### rock-description
+
+This rock packages Memcached 1.6 for Ubuntu 26.04 in a minimal, chiseled Ubuntu image. It includes the Memcached binary and runtime packages for the Ubuntu base, SASL modules, and timezone data. The enabled Pebble service starts Memcached as the `_daemon_` user with `memcached -u _daemon_`. The rock uses Ubuntu's packaged Memcached without product patches; its changes are container-focused packaging and service configuration. Expose port 11211 and pass any desired Memcached arguments at launch. This image provides no durable storage, so cached data does not survive restarts.
+
 <a id="run"></a>
 
 # Get started
