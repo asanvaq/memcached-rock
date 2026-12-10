@@ -1,0 +1,10 @@
+config:
+  '`-p 11211:11211`':
+    type: port
+    description: Expose Memcached on `localhost:11211`
+  '`-e TZ=UTC`':
+    type: env
+    description: Timezone.
+  '`--args <memcached-args>`':
+    type: other
+    description: Specific `memcached` arguments
