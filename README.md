@@ -1,11 +1,77 @@
 # Memcached Rock
 
-A distroless-like memcached image based on Ubuntu. 
+(run)=
 
-## Chiseled image
+# Get started
 
-This image was created with [Chisel](https://ubuntu.com/chisel/docs) to reduce the content of this image to only the essentials. This creates a more compact image with a smaller overall attack surface. Details on the content of this image can be found under the `memcached_bins` slice(s) in the [chisel-releases](https://github.com/canonical/chisel-releases)
-repository.
+Run the Memcached rock and verify the server with a basic read/write request.
+
+Use a container runtime such as Docker to start the Memcached rock:
+
+```bash
+docker run --name memcached-container \
+    -p 11211:11211 \
+    ubuntu/memcached:1.6-25.04_beta
+```
+
+The command publishes Memcached on `localhost:11211`.
+
+Get instance statistics:
+
+```bash
+printf "stats\r\n" | nc -q 1 -w 1 127.0.0.1 11211
+```
+
+Write a value and read it back:
+
+```bash
+printf "set my_key 0 60 11\r\nhello world\r\n" | nc -q 1 -w 1 127.0.0.1 11211
+printf "get my_key\r\n" | nc -q 1 -w 1 127.0.0.1 11211 | grep "hello world"
+```
+
+For available Docker options, see the [configuration reference](../reference/configuration.md).
+
+(inspect)=
+
+# Inspect the Pebble plan
+
+To view the Pebble services and checks defined in this rock, run:
+
+```bash
+docker run --rm ubuntu/memcached:1.6-25.04_beta plan
+```
+
+(get-logs)=
+
+# Get Pebble logs
+
+To view the logs of the running container, run:
+
+```bash
+docker exec memcached-container pebble logs
+```
+
+To view logs for a specific service, run:
+
+```bash
+docker exec memcached-container pebble logs <service>
+```
+
+(monitor-health-checks)=
+
+# Monitor health checks with Pebble
+
+Rocks may define health checks. To list the checks for the running container, run:
+
+```bash
+docker exec memcached-container pebble checks
+```
+
+To inspect the overall health of the container, run:
+
+```bash
+docker exec memcached-container pebble health
+```
 
 ## Available versions
 
