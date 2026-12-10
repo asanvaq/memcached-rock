@@ -1,5 +1,14 @@
 # Memcached Rock
 
+<a id="description-product"></a>
+
+Memcached is a high-performance, distributed memory object caching system.
+
+<a id="description-rock"></a>
+
+ This image is a chiseled Ubuntu rock. It contains a minimal Memcached
+  installation and the necessary tools to run and manage Memcached instances.
+
 <a id="run"></a>
 
 # Get started
